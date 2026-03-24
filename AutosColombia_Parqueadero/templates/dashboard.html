@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Autos Colombia</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; }
+        .navbar { background-color: #1e3a5f; color: white; padding: 15px; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .container { padding: 20px; }
+        .grid-celdas { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .celda-card { width: 100px; height: 100px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .Libre { background-color: #28a745; }
+        .Ocupada { background-color: #dc3545; }
+        .Mantenimiento { background-color: #ffc107; color: black; }
+        .badge { font-size: 12px; margin-top: 5px; font-weight: normal; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>🚗 Autos Colombia - Dashboard</div>
+        <div>
+            <span>Hola, {{ session['nombre'] }} ({{ rol }})</span>
+            {% if rol == 'Administrador' %}
+                <a href="/usuarios">👤 Usuarios</a>
+                <a href="/celdas">🅿️ Celdas</a>
+            {% endif %}
+            <a href="/logout" style="color: #ffcccc;">🚪 Salir</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Estado de Celdas en Tiempo Real</h2>
+        <div class="grid-celdas">
+            {% for celda in celdas %}
+                <div class="celda-card {{ celda.estado_actual }}">
+                    <span style="font-size: 24px;">{{ celda.numero_celda }}</span>
+                    <span class="badge">{{ celda.tipo_permitido }}</span>
+                    <span class="badge">Piso {{ celda.piso }}</span>
+                </div>
+            {% else %}
+                <p>No hay celdas registradas en el sistema.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

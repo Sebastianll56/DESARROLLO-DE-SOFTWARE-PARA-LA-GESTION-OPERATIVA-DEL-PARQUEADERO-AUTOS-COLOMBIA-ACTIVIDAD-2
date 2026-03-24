@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Celdas - Autos Colombia</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; }
+        .navbar { background-color: #1e3a5f; color: white; padding: 15px; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .container { padding: 20px; display: flex; gap: 20px; }
+        .panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .form-panel { width: 30%; }
+        .table-panel { width: 70%; }
+        input, select, button { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #1e3a5f; color: white; cursor: pointer; border: none; font-weight: bold; }
+        button:hover { background-color: #152a45; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+        .mensaje { background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #c3e6cb;}
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div>🚗 Autos Colombia - Gestión de Celdas</div>
+        <div>
+            <a href="/dashboard">⬅️ Volver al Dashboard</a>
+            <a href="/logout">🚪 Salir</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel form-panel">
+            <h3>Agregar Nueva Celda</h3>
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="mensaje">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+            
+            <form action="/celdas" method="POST">
+                <label>Identificador (Ej. A1, M5):</label>
+                <input type="text" name="numero_celda" required>
+                
+                <label>Piso:</label>
+                <input type="number" name="piso" value="1" required>
+                
+                <label>Tipo de Vehículo Permitido:</label>
+                <select name="tipo_permitido">
+                    <option value="Carro">Carro</option>
+                    <option value="Moto">Moto</option>
+                    <option value="Mixto">Mixto</option>
+                </select>
+                
+                <button type="submit">Guardar Celda</button>
+            </form>
+        </div>
+
+        <div class="panel table-panel">
+            <h3>Lista de Celdas de Parqueo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Celda</th>
+                        <th>Piso</th>
+                        <th>Tipo Permitido</th>
+                        <th>Estado Actual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in celdas %}
+                    <tr>
+                        <td><strong>{{ c.numero_celda }}</strong></td>
+                        <td>{{ c.piso }}</td>
+                        <td>{{ c.tipo_permitido }}</td>
+                        <td>{{ c.estado_actual }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
